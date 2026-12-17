@@ -4,17 +4,14 @@
 #include <xiaomi-msm8937/mach.h>
 #endif
 
-/*
-extern bool camera_legacy_enable;
-
-	if (!camera_legacy_enable)
-		return -ENODEV;
-*/
-
 bool camera_legacy_enable = false;
 
 static int __init camera_legacy_init(void)
 {
+#if IS_ENABLED(CONFIG_MACH_ASUS_X00I)
+	camera_legacy_enable = true;
+#endif
+
 #if IS_ENABLED(CONFIG_MACH_XIAOMI_MSM8937)
 	if (xiaomi_msm8937_mach_get())
 		camera_legacy_enable = true;
